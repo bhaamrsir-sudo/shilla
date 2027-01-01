@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شلة الخمسة - كل ثانية وانتو بخير</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1c1c1c, #050505);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #f0f0f0;
+    text-align: center;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+  }
+
+  header {
+    padding: 25px 15px 15px;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 25px;
+    background: rgba(0,0,0,0.5);
+  }
+
+  .main-greeting {
+    font-size: 1.6rem;
+    color: #ffd166;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(255, 209, 102, 0.4);
+    min-height: 2.2rem;
+    letter-spacing: 0.5px;
+  }
+
+  .sub-greeting {
+    font-size: 1.1rem;
+    color: #b5b5b5;
+    margin-top: 8px;
+  }
+
+  .cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .person-card {
+    background: #121212;
+    border: 1px solid #2e2e2e;
+    border-radius: 16px;
+    padding: 18px;
+    width: 170px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  }
+
+  .person-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: #ffd166;
+    box-shadow: 0 8px 25px rgba(255, 209, 102, 0.2);
+  }
+
+  .person-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #222;
+  }
+
+  .person-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  /* البطاقة الخامسة المشتركة */
+  .group-card {
+    width: 260px;
+    border-color: #ff4d6d;
+  }
+
+  .group-card:hover {
+    border-color: #ff4d6d;
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3);
+  }
+
+  .group-card .person-name {
+    color: #ff758f;
+  }
+
+  /* النافذة المنبثقة */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #161616;
+    border: 2px solid #ffd166;
+    border-radius: 18px;
+    padding: 28px 22px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255, 209, 102, 0.2);
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-box h2 {
+    color: #ffd166;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+  }
+
+  .modal-box p {
+    color: #e0e0e0;
+    font-size: 1.08rem;
+    line-height: 2;
+    margin-bottom: 20px;
+  }
+
+  .close-btn {
+    background: #ffd166;
+    color: #111;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 26px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .close-btn:hover {
+    transform: scale(1.05);
+  }
+
+  /* نافذة المجموعة */
+  .group-modal-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: #222;
+  }
+
+  .group-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #ff4d6d;
+    text-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="main-greeting" id="mainGreeting"></div>
+  <div class="sub-greeting">حرام ولا شرشف هه يسعد صباحكم</div>
+</header>
+
+<div class="cards-grid">
+
+  <!-- يزن -->
+  <div class="person-card" onclick="openMsg('msgYazan')">
+    <img src="yazan.png" alt="يزن">
+    <div class="person-name">يزن</div>
+  </div>
+
+  <!-- كرم -->
+  <div class="person-card" onclick="openMsg('msgKaram')">
+    <img src="karam.png" alt="كرم">
+    <div class="person-name">كرم</div>
+  </div>
+
+  <!-- أمين -->
+  <div class="person-card" onclick="openMsg('msgAmin')">
+    <img src="amin.png" alt="أمين">
+    <div class="person-name">أمين</div>
+  </div>
+
+  <!-- عدنان -->
+  <div class="person-card" onclick="openMsg('msgAdnan')">
+    <img src="adnan.png" alt="عدنان">
+    <div class="person-name">عدنان</div>
+  </div>
+
+  <!-- المجموعة -->
+  <div class="person-card group-card" onclick="openMsg('msgGroup')">
+    <img src="group.png" alt="الشلة">
+    <div class="person-name">الشلة كاملة</div>
+  </div>
+
+</div>
+
+<!-- نافذة يزن -->
+<div class="modal-overlay" id="msgYazan">
+  <div class="modal-box">
+    <h2>رسالة ليزن</h2>
+    <p>حبيبي يزن الاول اخويا الرشاش مافي منك بس لما تجيك المحنة بتصير ممحون استرجل وبطل محنة وتلويط انت وامين بالسر تحياتي زيزو الاول</p>
+    <button class="close-btn" onclick="closeMsg('msgYazan')">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة كرم -->
+<div class="modal-overlay" id="msgKaram">
+  <div class="modal-box">
+    <h2>رسالة لكرم</h2>
+    <p>اخوي انت بتاكلو بس احلى كرم محترم انت بس خربناك شدلي حالك وبطل تعريص ارجع محترم وبطل عفوية تلحس زبي شنك عفوي</p>
+    <button class="close-btn" onclick="closeMsg('msgKaram')">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة أمين -->
+<div class="modal-overlay" id="msgAmin">
+  <div class="modal-box">
+    <h2>رسالة لأمين</h2>
+    <p>امينو الاسطورة الاول ، ستيف الشلة ابو فخاد ما بيرحموش خف علينا يسطا، مافي منك يا امين خود بوسة 💋 بس لا تلويط مع يزن</p>
+    <button class="close-btn" onclick="closeMsg('msgAmin')">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة عدنان -->
+<div class="modal-overlay" id="msgAdnan">
+  <div class="modal-box">
+    <h2>رسالة لعدنان</h2>
+    <p>عامود الانارة تبع الشلة يسعدلي صباحك انت كويس بس منغولي يزن ناوي ينيكك دير بالك منو ولا بقى تعيط بحصة الفيزيا فضحتنا الله يستر عليك</p>
+    <button class="close-btn" onclick="closeMsg('msgAdnan')">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة المجموعة -->
+<div class="modal-overlay" id="msgGroup">
+  <div class="modal-box">
+    <div class="group-title">خوووووووووود</div>
+    <img src="group.png" alt="الشلة" class="group-modal-img">
+    <button class="close-btn" onclick="closeMsg('msgGroup')">إغلاق</button>
+  </div>
+</div>
+
+<script>
+  // نص المعايدة المتغير كل ثانية
+  const greetings = [
+    "كل ثانية وانتو بخير يا شباب",
+    "كل ثانية وانتو بخير",
+    "كل ثانية وانتو بخير",
+    "كل ثانية وانتو بخير",
+    "كل ثانية وانتو بخير"
+  ];
+  let gi = 0;
+  const mainGreeting = document.getElementById('mainGreeting');
+  
+  function cycleGreeting() {
+    mainGreeting.textContent = greetings[gi];
+    gi = (gi + 1) % greetings.length;
+  }
+  cycleGreeting();
+  setInterval(cycleGreeting, 1000);
+
+  function openMsg(id) {
+    document.getElementById(id).classList.add('active');
+  }
+
+  function closeMsg(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  // غلق عند الضغط خارج النافذة
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>
