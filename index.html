@@ -13,26 +13,25 @@
     font-family: 'Segoe UI', Tahoma, sans-serif;
     color: #fff;
     text-align: center;
-    padding: 25px 15px 40px;
+    padding: 25px 20px 50px;
   }
 
   .greeting-wrap {
-    margin-bottom: 35px;
+    margin-bottom: 40px;
     line-height: 1.9;
   }
 
   .greeting-line1 {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
     font-weight: bold;
     color: #ffd166;
     text-shadow: 0 0 12px rgba(255, 209, 102, 0.4);
-    min-height: 2rem;
   }
 
   .greeting-line-mid {
     font-size: 1rem;
     color: #ff9f9f;
-    margin-top: 2px;
+    margin-top: 4px;
     font-weight: 600;
   }
 
@@ -42,13 +41,13 @@
     margin-top: 4px;
   }
 
-  /* توزيع رباعي مع الصورة الخامسة بالنص */
+  /* توزيع رباعي متباعد مع زر هدية بالنص */
   .grid-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    gap: 16px;
-    max-width: 560px;
+    gap: 55px 50px; /* مسافات أوسع بين الصور */
+    max-width: 640px;
     margin: 0 auto;
     position: relative;
     align-items: center;
@@ -58,7 +57,7 @@
   .person-card {
     width: 100%;
     aspect-ratio: 1 / 1;
-    max-width: 220px;
+    max-width: 210px;
     background: #151515;
     border: 1px solid #2c2c2c;
     border-radius: 16px;
@@ -83,37 +82,33 @@
     display: block;
   }
 
-  /* المربع الأسود بالنص لصورة الشلة */
-  .center-card {
+  /* زر الهدية بالنص */
+  .center-gift {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 135px;
-    height: 135px;
-    background: #000;
-    border: 2px solid #2b2b2b;
+    width: 130px;
+    height: 130px;
+    background: #1a1a1a;
+    border: 2px solid #ff4d6d;
     border-radius: 16px;
-    overflow: hidden;
     cursor: pointer;
     z-index: 5;
-    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #ff4d6d;
+    font-size: 1.45rem;
+    font-weight: bold;
+    box-shadow: 0 0 22px rgba(255, 77, 109, 0.35);
+    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
   }
 
-  .center-card:hover {
-    transform: translate(-50%, -50%) scale(1.06);
-    border-color: #ff4d6d;
-    box-shadow: 0 0 25px rgba(255, 77, 109, 0.45);
-  }
-
-  .center-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  .center-gift:hover {
+    transform: translate(-50%, -50%) scale(1.07);
+    background: #260d14;
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.55);
   }
 
   /* النوافذ المنبثقة */
@@ -207,7 +202,7 @@
 
 <div class="grid-container">
 
-  <!-- الصف الأول: يزن يمين - كرم شمال -->
+  <!-- الصف الأول -->
   <div class="person-card" onclick="openMsg('msgYazan')">
     <img src="yazan.png" alt="يزن">
   </div>
@@ -216,12 +211,12 @@
     <img src="karam.png" alt="كرم">
   </div>
 
-  <!-- صورة الشلة بالنص (سوداء من برا بدون كتابة) -->
-  <div class="center-card" onclick="openMsg('msgGroup')">
-    <img src="group.png" alt="">
+  <!-- زر هدية بالنص -->
+  <div class="center-gift" onclick="openMsg('msgGroup')">
+    هدية
   </div>
 
-  <!-- الصف الثاني: أمين يمين - عدنان شمال -->
+  <!-- الصف الثاني -->
   <div class="person-card" onclick="openMsg('msgAmin')">
     <img src="amin.png" alt="أمين">
   </div>
@@ -268,7 +263,7 @@
   </div>
 </div>
 
-<!-- نافذة الشلة -->
+<!-- نافذة الهدية (الشلة) -->
 <div class="modal-overlay" id="msgGroup">
   <div class="modal-box">
     <div class="group-title">خوووووووووود</div>
